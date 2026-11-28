@@ -1,11 +1,86 @@
-h1{color: #66BFFF;
-
+:root {
+  color-scheme: light;
+  --page-background: #EFFCEF;
+  --text-color: #202820;
+  --heading-color: #17658f;
+  --link-color: #075985;
+  --link-hover-color: #063b5a;
+  --sidebar-background: #111;
+  --sidebar-link-color: #b8c2cc;
+  --sidebar-link-hover-color: #fff;
+  --control-background: #fff;
+  --control-border: #526252;
+  --button-background: #17658f;
+  --button-text: #fff;
+  --focus-color: #b45309;
 }
-h3 {color: #66BFFF;
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page-background: #171d24;
+  --text-color: #e6edf3;
+  --heading-color: #8ecdf2;
+  --link-color: #8ecdf2;
+  --link-hover-color: #c1e6fa;
+  --sidebar-background: #0c1117;
+  --sidebar-link-color: #c9d1d9;
+  --sidebar-link-hover-color: #fff;
+  --control-background: #222c36;
+  --control-border: #8795a3;
+  --button-background: #17658f;
+  --button-text: #fff;
+  --focus-color: #fbbf24;
 }
-body{
-background-color: #EFFCEF;
+
+body {
+  background-color: var(--page-background);
+  color: var(--text-color);
+  font-family: "Lato", sans-serif;
+}
+
+h1,
+h3 {
+  color: var(--heading-color);
+}
+
+a {
+  color: var(--link-color);
+}
+
+a:hover {
+  color: var(--link-hover-color);
+}
+
+input,
+textarea {
+  background-color: var(--control-background);
+  border: 1px solid var(--control-border);
+  color: var(--text-color);
+}
+
+button,
+input[type="submit"] {
+  background-color: var(--button-background);
+  border: 1px solid var(--button-background);
+  border-radius: 4px;
+  color: var(--button-text);
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
 }
 
 hr{
@@ -16,10 +91,6 @@ border-color: grey;
 border-width: 5px;
 width: 5%;
 }
-body {
-font-family: "Lato", sans-serif;
-}
-
 .sidenav {
 height: 100%;
 width: 160px;
@@ -27,7 +98,7 @@ position: fixed;
 z-index: 1;
 top: 0;
 left: 0;
-background-color: #111;
+background-color: var(--sidebar-background);
 overflow-x: hidden;
 padding-top: 20px;
 }
@@ -36,12 +107,12 @@ padding-top: 20px;
 padding: 6px 8px 6px 16px;
 text-decoration: none;
 font-size: 25px;
-color: #818181;
+color: var(--sidebar-link-color);
 display: block;
 }
 
 .sidenav a:hover {
-color: #f1f1f1;
+color: var(--sidebar-link-hover-color);
 }
 
 .main {
